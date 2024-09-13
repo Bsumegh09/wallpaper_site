@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout(~{::section})}">
+<head>
+<meta charset="UTF-8">
+<title>MY Favorite </title>
+</head>
+<body>
+        <section>
+		<div class="container-fluid mt-5 p-5">
+
+			<div class="card card-sh">
+				<div class="card-header text-center">
+					<p class="fs-4">MY FAVORITES</p>
+					<th:block th:if="${session.successmsg}">
+						<p class="text-success fw-bold">[[${session.succMsg}]]</p>
+						<th:block th:text="${@commonServiceImpl.removeSessionMessage()}"></th:block>
+					</th:block>
+
+					<th:block th:if="${session.errormsg}">
+						<p class="text-danger fw-bold">[[${session.errorMsg}]]</p>
+						<th:block th:text="${@commonServiceImpl.removeSessionMessage()}"></th:block>
+					</th:block>
+				</div>
+				<div class="card-body">
+					<table class="table">
+						<thead>
+							<tr>
+								<th scope="col">SR No</th>
+								<th scope="col">Image</th>
+								<th scope="col">WallPapers</th></tr>
+						</thead>
+						<tbody>
+							<tr th:each="cart,c:${carts}">
+								<th scope="row">[[${c.count}]]</th>
+								<td><img
+									th:src="@{'/images/wallpaper_img/'+${cart.wallpaper.imgfile}}"
+									width="70px" height="70px"></td>
+								<td>[[${cart.wallpaper.title}]]</td></tr>					
+						</tbody>
+					</table>
+					
+				</div>
+			</div>
+		</div>
+
+	</section>
+</body>
+</html>

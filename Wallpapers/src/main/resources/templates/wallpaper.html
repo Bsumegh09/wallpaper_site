@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout(~{::section})}">
+<head>
+<meta charset="UTF-8">
+<title>WallPaper</title>
+</head>
+<body>
+                     <section>
+<div class="container-fluid mt-1">
+    <div class="row">
+        <!-- Side bar -->
+        <div class="col-md-2 p-0">
+            <div class="card shadow-sm p-0 mb-5 bg-body-tertiary rounded">
+                <div class="card-body">
+                    <div class="list-group">
+                        <p class="fs-5"><a href="/product">CATEGORIES</a></p>
+                        <a th:each="c:${categories}" th:href="@{'/wallpaper?category='+${c.name}}"
+                           class="list-group-item list-group-item-action"
+                           aria-current="true">[[${c.name}]]</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-10">
+            <div class="container mt-4">
+                <p class="fs-3 text-center" style="font-weight:700">WallPapers</p>
+                <div class="row">
+                    <th:block th:if="${wallpapers.size > 0}">
+                        <div class="row g-4">
+                            <div class="col-lg-3 col-md-4 col-sm-6" th:each="p:${wallpapers}">
+                                <div class="card shadow-sm p-3 bg-body-tertiary rounded">
+                                    <img th:src="@{'/images/wallpaper_img/'+${p.imgfile}}" 
+                                         class="card-img-top" alt="[[${p.title}]]">
+                                    <div class="card-body text-center">
+                                        <p class="card-title fs-5">[[${p.title}]]</p>
+                                        <a th:href="@{'/images/wallpaper_img/' + ${p.imgfile}}" 
+                                           class="btn btn-primary" download 
+                                           th:attr="download=${p.imgfile}">Download</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </th:block>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+		
+	</section>
+</body>
+</html>

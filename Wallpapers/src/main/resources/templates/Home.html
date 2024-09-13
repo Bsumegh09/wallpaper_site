@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout(~{::section})}">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/css/reponsive.css">
+    <title>MY WallPapers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Edu+AU+VIC+WA+NT+Hand:wght@400..700&display=swap" rel="stylesheet">
+    <style>
+    .fa-heart {
+    color: red; /* Color for the filled heart */
+}</style>
+    <script src="/js/script.js"></script>
+</head>
+<body>
+    <section data-bs-theme="dark">
+        <div class="container">
+            <div class="row mt-4">
+                <div class="col" th:each="p:${categories}">
+                    <a class="btn btn shadow" style="border-color:black" href="#" th:href="@{'/wallpaper?category='+${p.name}}" aria-current="true">
+                    [[${p.name}]]</a>
+                </div>
+              
+                
+            </div> 
+          <div class="container mt-4">
+    <div class="row">
+        <div th:each="wallpaper : ${wallpapers}" class="col-md-4 col-sm-6 mb-4"> <!-- Adjust column size as needed -->
+            <div class="card">
+                <img th:src="@{'/images/wallpaper_img/' + ${wallpaper.imgfile}}" class="card-img-top" alt="Wallpaper Image">
+                <div class="card-body">
+                    <h5 th:text="${wallpaper.title}" class="card-title"></h5>
+                    <p th:text="${wallpaper.description}" class="card-text"></p>
+                   <div class="row">
+                     <div class="mb-3 col">
+                         <th:block >
+                                   <a class="btn btn-light like-btn">
+                                      <i class="fa-regular fa-heart"></i>
+                                </a>
+                        </th:block>
+                         
+                         <!--<th:block th:unless="${user==null}">
+    <button class="btn btn-light like-btn" 
+            th:href="@{'/user/addcart?pid='+${wallpaper.id}+'&uid='+${user.id}}"
+            th:classappend="${liked ? 'liked' : ''}">
+        <i th:classappend="${liked ? 'fa-solid fa-heart' : 'fa-regular fa-heart'}"></i>
+    </button>
+</th:block>-->
+                        
+        
+    </div>
+   <div class="mb-3 col">
+    <!-- If the user is not logged in -->
+    <th:block th:if="${user == null}">
+<a href="/signin" class="btn btn-primary">Download</a>
+    </th:block>
+
+    <!-- If the user is logged in -->
+    <th:block th:unless="${user == null}">
+        <a th:href="@{'/images/wallpaper_img/' + ${wallpaper.imgfile}}" class="btn btn-primary" download th:attr="download=${wallpaper.imgfile}">Download</a>
+    </th:block>
+</div>
+
+   <div class="mb-3 col">
+    <button class="btn btn-warning">
+        <i class="fa-solid fa-share-nodes"></i>
+    </button>
+</div>
+
+</div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+        </div>
+        <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const likeButtons = document.querySelectorAll('.like-btn');
+
+        likeButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const icon = this.querySelector('i');
+
+                // Toggle between filled and unfilled heart
+                if (icon.classList.contains('fa-regular')) {
+                    icon.classList.remove('fa-regular');
+                    icon.classList.add('fa-solid');
+                } else {
+                    icon.classList.remove('fa-solid');
+                    icon.classList.add('fa-regular');
+                }
+            });
+        });
+    });
+    function copyToClipboard(url) {
+    const fullUrl = window.location.origin + url;
+    const tempInput = document.createElement('input');
+    tempInput.value = fullUrl;
+    document.body.appendChild(tempInput);
+    tempInput.select();
+    document.execCommand('copy');
+    document.body.removeChild(tempInput);
+    alert('Link copied to clipboard: ' + fullUrl);
+}
+    
+</script>
+    </section>
+    
+</body>
+</html>

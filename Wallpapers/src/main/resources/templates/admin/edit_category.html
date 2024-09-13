@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout(~{::section})}">
+<head>
+<meta charset="UTF-8">
+<title>Edit Category</title>
+</head>
+<body>
+                  <section>
+                  <div class="btn btn-warning" style="margin-left:90px"><a href="/admin/Addcategory">
+                      BACK</a>
+                     </div>
+      <div class="container-fluid p-5 mt-5">
+       <div class="row">
+            <div class="col-md-3 offset-md-5">
+              <div class="card card-sh">
+                   <div class="card-header text-center fs-4">
+    <p class="fs-4">Edit  CATEGORY</p>
+    <th:block th:if="${session.successmsg != null}">
+        <p class="text-success fw-bold" th:text="${session.successmsg}"></p>
+								<th:block th:text="${@commonServiceImpl.removeSessionMessage()}"></th:block>
+							</th:block>
+    <th:block th:if="${session.errormsg != null}">
+        <p class="text-danger fw-bold" th:text="${session.errormsg}"></p>
+        <th:block th:text="${@commonServiceImpl.removeSessionMessage()}"></th:block>
+    </th:block>
+</div>
+
+                     <div class="card-body card-sh">
+                          <form class="mb-3" action="/admin/updateCategory" method="post" enctype="multipart/form-data">
+                          <input type="hidden" name="id" th:value="${category.id}">
+                             <div> <label>ENTER CATEGORY</label>
+                                  <input type="text"class="form-control" name="name" th:value="${category.name}">
+                             </div>
+                              <div> <label>ENTER STATUS</label>
+                                   <div class="form-check">
+                                       <input class="form-check-input" type="radio" value ="true" name="isActive" id="flexRadioDefault1" th:checked="${category.isActive==true}">
+                                          <label class="form-check-label" for="flexRadioDefault1">ACTIVE</label>
+                                    </div>
+                                     <div class="form-check">
+                                        <input class=" form-check-input" type="radio" value="false" name="isActive" id="flexRadioDefault2" th:checked="${category.isActive==false}">
+                                        <label class="form-check-label text-danger " for="flexRadioDefault2" > INACTIVE </label>
+                                     </div>                                                                  
+                             </div>
+                           <div class="mb-3">
+									<label>Upload Image</label> <input type="file" name="file"
+										class="form-control">
+								</div>
+								<img th:src="@{'/images/category_img/'+${category.imgFile}} " width="100px" height="100px">
+                            <button class="btn btn-success col-md-12 mt-2 card-sh">UPDATE</button>
+                     </form>
+                     </div>
+                     
+                  </div>
+                </div>
+           </div>
+        </div>
+</section>
+</body>
+</html>

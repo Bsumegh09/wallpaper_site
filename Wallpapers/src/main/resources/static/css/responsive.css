@@ -1,0 +1,95 @@
+@charset "UTF-8";
+/* *{
+    padding: 0;
+    margin: 0;
+}
+
+.container{
+    max-width: 1224px;
+    width: 90%;
+    margin: auto;
+    padding: 40px 0;
+}
+
+.title{
+    margin-bottom: 2rem;
+    color: red;
+}
+
+.photo-gallery{
+    display: flex;
+    gap: 40px;
+}
+
+.column{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.photo img{
+    height: 100%;
+    width: 100%;
+    border-radius: 5px;
+    object-fit: cover;
+}
+
+@media (max-width: 768px){
+    .photo-gallery {
+        flex-direction: column;
+    }
+} */
+
+/* .container{
+    max-width: 1224px;
+    width: 90%;
+    margin: auto;
+    padding: 40px 0;
+} */
+  
+  /* Create two equal columns that sits next to each other */
+  /* <uniquifier>: Use a unique and descriptive class name
+ <weight>: Use a value from 400 to 700*/
+
+.edu-au-vic-wa-nt-hand-mainfont {
+  font-family: "Edu AU VIC WA NT Hand", cursive;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+}
+
+  .column {
+    flex: 50%;
+    padding: 0 4px;
+    border-radius: 5px;
+  }
+  .title{
+    margin-top: 5rem;
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+  
+  .column img {
+    margin-top: 8px;
+    vertical-align: middle;
+    border-radius: 5px;
+    box-shadow: 25pc;
+  }
+  .card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.navbar-toggler-icon {
+    background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg"><path stroke="rgba(0, 0, 0, 0.5)" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"/></svg>');
+}
+/* Optionally, you can define styles for the solid and regular heart icons if needed */
+.fa-heart {
+    color: red; /* Color for the filled heart */
+}
+
+  

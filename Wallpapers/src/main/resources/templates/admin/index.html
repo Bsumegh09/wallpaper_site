@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout(~{::section})}">
+
+<head>
+<meta charset="UTF-8">
+<title>Admin </title>
+</head>
+<body>
+          <section style="background-color: #2F3645;">
+      <div class="container p-5">
+      <p class="fs-3 text-center mt-4 "style="color:white;">ADMIN DASHBOARD</p>
+          <div class="row p-5">
+              <div class="col-md-4 mt-3">
+                        <a href="/admin/addWallpaper" class="text-decoration-none"> 
+                        <div class="card card-sh">
+                          <div class="card-body text-center btn btn-outline-success">
+                                <i class="fa-solid fa-images fa-3x" style="color: #63E6BE;"></i>
+                                <p class="fs-5 " style="color:#2F3645;">ADD WALLPAPER </p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                 <div class="col-md-4 mt-3">
+                        <a href="/admin/Addcategory" class="text-decoration-none"> 
+                        <div class="card card-sh">
+                          <div class="card-body text-center">
+                                <i class="fa-solid fa-bars fa-3x"></i>
+                                <p class="fs-5 "style="color:#2F3645;">ADD WALLPAPER CATEGORY </p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                 <div class="col-md-4 mt-3">
+                        <a href="/admin/Wallpapers" class="text-decoration-none"> 
+                        <div class="card card-sh">
+                          <div class="card-body text-center">
+                                <i class="fa-solid fa-eye fa-3x" style="color: #B197FC;"></i>
+                                <p class="fs-5 "style="color:#2F3645;">VIEW WALLPAPER </p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+             
+                 <div class="col-md-4 mt-3">
+                        <a href="/admin/users?type=1" class="text-decoration-none"> 
+                        <div class="card card-sh">
+                          <div class="card-body text-center">
+                               <i class="fa-solid fa-users fa-3x text-dark"></i>
+                                <p class="fs-5 "style="color:#2F3645;">USERS </p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                 <div class="col-md-4 mt-3">
+                        <a href="/admin/add-admin" class="text-decoration-none"> 
+                        <div class="card card-sh">
+                          <div class="card-body text-center">
+                              <i class="fa-solid fa-user-shield fa-3x text-warning"></i>
+                                <p class="fs-5 "style="color:#2F3645;">ADD ADMIN </p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+           </div>
+      </div>
+      </section>
+</body>
+</html>

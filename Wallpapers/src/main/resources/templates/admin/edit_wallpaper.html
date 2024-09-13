@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout(~{::section})}">
+
+<head>
+<meta charset="UTF-8">
+<title>Edit WallPaper</title>
+</head>
+<body>
+          <section>
+          <div class="btn btn-warning" style="margin-left:90px"><a href="/admin/Wallpapers">
+                      BACK</a></div>
+		<div class="container p-5 mt-3">
+			<div class="row">
+				<div class="col-md-8 offset-md-2">
+					<div class="card card-sh">
+						<div class="card-header text-center ">
+							<p class="fs-4">Edit WallPaper</p>
+							 
+
+							<th:block th:if="${session.successmsg}">
+								<p class="text-success fw-bold">[[${session.successmsg}]]</p>
+								<th:block th:text="${@commonServiceImpl.removeSessionMessage()}"></th:block>
+							</th:block>
+
+							<th:block th:if="${session.errormsg}">
+								<p class="text-danger fw-bold">[[${session.errormsg}]]</p>
+								<th:block th:text="${@commonServiceImpl.removeSessionMessage()}"></th:block>
+							</th:block>
+
+						</div>
+						<div class="card-body">
+							<form action="/admin/updateWallpaper" method="post"
+								enctype="multipart/form-data">
+								<input type="hidden" name="id" th:value="${wallpapers.id}">
+								<div class="mb-3">
+									<label>Enter Title</label> <input type="text" name="title"
+										th:value="${wallpapers.title}" class="form-control">
+								</div>
+
+								<div class="mb-3">
+									<label>Enter Description</label>
+									<textarea rows="3" cols="" class="form-control"
+										name="description">[[${wallpapers.description}]]</textarea>
+								</div>
+								 <div class="mb-3">
+                                    <label>Tags</label>
+                                    <select class="form-control" name="tags">
+                                    <option>[[${wallpapers.tags}]]</option>
+                                        <option>----SELECT-----</option>
+                                        <option>Cars</option>
+                                        <option>Bikes</option>
+                                        <option>Nature</option>
+                                        <option>Mountains</option>
+                                        <option>Roads</option>
+                                        <option>Shivaji Maharaj</option>
+                                        <option>Babasaheb Ambedkar</option>
+                                        <option>Lord</option>
+                                        <option>Space</option>
+                                        <option>Flowers</option>
+                                        <option>Geometry</option>
+                                        <option>Sea</option>
+                                        <option>Anime</option>
+                                    </select>
+                                </div>
+								<div class="row">
+									<div class="mb-3 col">
+										<label>Category</label> <select class="form-control"
+											name="category">
+											<option>[[${wallpapers.category}]]</option>
+											<option th:each="c:${categories}">[[${c.name}]]</option>
+										</select>
+									</div>
+									
+								</div>
+								
+								<div> <label>ENTER STATUS</label>
+                                   <div class="form-check">
+                                       <input class="form-check-input" type="radio" value ="true" name="isActive" id="flexRadioDefault1" th:checked="${wallpapers.isActive==true}">
+                                          <label class="form-check-label" for="flexRadioDefault1">ACTIVE</label>
+                                    </div>
+                                     <div class="form-check">
+                                        <input class="form-check-input" type="radio" value="false" name="isActive" id="flexRadioDefault2" th:checked="${wallpapers.isActive==false}">
+                                        <label class="form-check-label " for="flexRadioDefault2" > INACTIVE </label>
+                                     </div>                                                                  
+                             </div>
+							
+								<div class="row">
+                                         <div class="mb-3 col">
+										<label>Upload WallPaper</label> <input type="file" name="file"
+											class="form-control">
+									</div>
+
+									<div class="mt-1">
+										<img th:src="@{'/images/wallpaper_img/'+${wallpapers.imgfile}}"
+											width="100px" height="100px">
+									</div>
+
+								</div>
+								<button class="btn btn-primary col-md-12">Update WallPaper</button>
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</body>
+</html>
