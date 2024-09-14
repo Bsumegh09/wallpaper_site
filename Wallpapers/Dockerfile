@@ -4,7 +4,7 @@ WORKDIR /app  # Set the working directory for the build process
 COPY pom.xml .  
 RUN mvn dependency:go-offline  # Download dependencies so future builds are faster
 
-COPY src ./src  
+COPY . .  
 RUN mvn clean package -DskipTests  # Build the JAR
 
 # Stage 2: Create a slim runtime image
