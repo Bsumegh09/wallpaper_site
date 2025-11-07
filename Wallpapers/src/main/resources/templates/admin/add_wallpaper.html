@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout(~{::section})}">
+
 <head>
     <meta charset="UTF-8">
     <title>ADD WALLPAPER</title>
@@ -8,15 +9,16 @@
 </head>
 <body>
     <section>
-    <div class="btn btn-warning" style="margin-left:90px"><a href="/admin/">
-                      BACK</a></div>
-        <div class="row">
-            <!-- THIS IS Adding Wallpaper side -->
-            <div class="col-md-6">
+      <div class="btn btn-warning" style="margin-left:90px ; margin-bottom:0"><a href="/admin/">
+                      BACK</a></div> 
+        <div class="row" >
+           <!--   THIS IS Adding Wallpapers side -->
+            <div class="col-md-6" style="background-color:black; border-radius:5px; padding-top:50px;">
+             
                 <div class="container p-5 mt-3">
                     <div class="card card-sh">
-                        <div class="card-header text-center">
-                            <p class="text-center fs-4">ADD WALLPAPER</p>
+                        <div class="card-header text-center" style="background-color:black">
+                            <p class="text-center fs-4" style="background-color:black; color:white">ADD WALLPAPER</p>
                             <th:block th:if="${session.successmsg != null}">
                                 <p class="text-success fw-bold" th:text="${session.successmsg}"></p>
                                 <th:block th:text="${@commonServiceImpl.removeSessionMessage()}"></th:block>
@@ -53,6 +55,7 @@
                                         <option>Geometry</option>
                                         <option>Sea</option>
                                         <option>Anime</option>
+                                        <option>Motivation</option>
                                     </select>
                                 </div>
                                 
@@ -81,7 +84,7 @@
                                         <input type="file" name="file" class="form-control">
                                     </div>
                                 </div>
-                                <button class="btn btn-primary col-md-12">Submit</button>
+                                <button class="btn btn-primary col-md-12"style="background-color:black">Submit</button>
                             </form>
                         </div>
                     </div>
@@ -118,4 +121,3 @@
     <!-- Include Bootstrap JS (Optional, for carousel functionality) -->
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0/js/bootstrap.bundle.min.js"></script>
 </body>
-</html>

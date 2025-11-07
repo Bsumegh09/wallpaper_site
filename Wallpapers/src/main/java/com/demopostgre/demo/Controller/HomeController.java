@@ -9,12 +9,14 @@ import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.security.Principal;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 import org.springframework.ui.Model;
 import org.springframework.util.ObjectUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.core.io.ClassPathResource;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -58,7 +60,7 @@ public class HomeController {
 	            wallpapers = wService.findAll();
 	        }
 	        m.addAttribute("wallpapers", wallpapers);
-	        return "home";
+	        return "Home";
 	    }
 	    @ModelAttribute
 		public void getUserDetails(Principal p, Model m) {
@@ -107,29 +109,26 @@ public class HomeController {
 		}
 	    @PostMapping("/saveUser")
 	    public String saveUser(@ModelAttribute UserDtl user, @RequestParam("img") MultipartFile file, HttpSession session)
-				throws IOException {
+	            throws IOException {
 
-			String imageName = file.isEmpty() ? "default.jpg" : file.getOriginalFilename();
-			user.setProfileImage(imageName);
-			UserDtl saveUser = uservice.saveUser(user);
+	        String imageName = file.isEmpty() ? "default.jpg" : UUID.randomUUID().toString() + "_" + file.getOriginalFilename();
+	        user.setProfileImage(imageName);
+	        UserDtl saveUser = uservice.saveUser(user);
 
-			if (!ObjectUtils.isEmpty(saveUser)) {
-				if (!file.isEmpty()) {
-					File saveFile = new ClassPathResource("static/images").getFile();
+	        if (!ObjectUtils.isEmpty(saveUser)) {
+	            if (!file.isEmpty()) {
+	                File saveFile = new File("/home/ubuntu/project/static/images");
+	                Path path = Paths.get(saveFile.getAbsolutePath() + File.separator + "profile_img" + File.separator + imageName);
+	                Files.copy(file.getInputStream(), path, StandardCopyOption.REPLACE_EXISTING);
+	            }
+	            session.setAttribute("successmsg", "Registered successfully");
+	            return "redirect:/signin"; // Redirect to the login page
+	        } else {
+	            session.setAttribute("errormsg", "Something went wrong on the server");
+	            return "redirect:/register"; // Redirect back to the registration page
+	        }
+	    }
 
-					Path path = Paths.get(saveFile.getAbsolutePath() + File.separator + "profile_img" + File.separator
-							+ file.getOriginalFilename());
-
-//					System.out.println(path);
-					Files.copy(file.getInputStream(), path, StandardCopyOption.REPLACE_EXISTING);
-				}
-				session.setAttribute("successmsg", "Register successfully");
-			} else {
-				session.setAttribute("errormsg", "something wrong on server");
-			}
-
-			return "redirect:/register";
-		}
 	    // Other CRUD methods can be implemented similarly
 	    @GetMapping("/searchwallpaper")
 	    public String searchWallpapers(@RequestParam("title") String keyword, Model model) {
@@ -204,6 +203,19 @@ public class HomeController {
 			}
 
 		}
+		@GetMapping("/share/{id}")
+	    public String generateShareableLink(@PathVariable("id") int id, Model model) {
+	        Optional<Wallpaper> wallpaper = wService.getWallpaperById1(id);
+	        
+	        if (wallpaper.isPresent()) {
+	            model.addAttribute("wallpaper", wallpaper.get());
+	            return "share";  // A view where you display the wallpaper details
+	        } else {
+	            return "error/404";  // Handle not found cases
+	        }
+	    }
+
+
 }
 	
 	

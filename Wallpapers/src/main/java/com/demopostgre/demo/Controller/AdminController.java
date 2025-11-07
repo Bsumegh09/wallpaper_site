@@ -54,7 +54,7 @@ public class AdminController {
 	@GetMapping("/addWallpaper")
     public String addWallpaper(Model m)
    {     List<Category>categories=Cservice.getAllCategory();
-   m.addAttribute("categories",categories);
+         m.addAttribute("categories",categories);
          return "admin/add_wallpaper";
     }
 	 @GetMapping("/Addcategory")
@@ -77,8 +77,8 @@ public class AdminController {
                 if (ObjectUtils.isEmpty(savedCategory)) {
                     session.setAttribute("errormsg", "INTERNAL  ERROR !!!");
                 } else {
-             	   
-             	   File savefile=new ClassPathResource("static/images").getFile();
+             	   //Store image at Ubuntu projcet directory -> static / images beacause we upload the project on ec2 Ubuntu image 
+             	   File savefile=new ClassPathResource("/home/ubuntu/project/static/images").getFile();
              	  Path path= Paths.get(savefile.getAbsolutePath()+File.separator+"category_img"+File.separator+file.getOriginalFilename());
              	   System.out.print(path);
              	   Files.copy(file.getInputStream(), path,StandardCopyOption.REPLACE_EXISTING);
@@ -126,7 +126,7 @@ public class AdminController {
     		if (!ObjectUtils.isEmpty(updateCategory)) {
 
     			if (!file.isEmpty()) {
-    				File saveFile = new ClassPathResource("static/images").getFile();
+    				File saveFile = new ClassPathResource("/home/ubuntu/project/static/images").getFile();
 
     				Path path = Paths.get(saveFile.getAbsolutePath() + File.separator + "category_img" + File.separator
     						+ file.getOriginalFilename());
@@ -143,6 +143,7 @@ public class AdminController {
 
     		return "redirect:/admin/editcategory/" + category.getId();
     	}
+        // Saving the wallpapers 
          @PostMapping("/saveWallpaper")
         public String saveWallpaper(@ModelAttribute Wallpaper product,@RequestParam("file") MultipartFile image,HttpSession session) throws IOException
         {    
@@ -155,7 +156,7 @@ public class AdminController {
 
   		if (!ObjectUtils.isEmpty(saveProduct)) {
 
-  			File saveFile = new ClassPathResource("static/images").getFile();
+  			File saveFile = new ClassPathResource("/home/ubuntu/project/static/images").getFile();
 
   			Path path = Paths.get(saveFile.getAbsolutePath() + File.separator + "wallpaper_img" + File.separator
   					+ image.getOriginalFilename());
@@ -222,7 +223,7 @@ public class AdminController {
 
  		if (!ObjectUtils.isEmpty(saveUser)) {
  			if (!file.isEmpty()) {
- 				File saveFile = new ClassPathResource("static/img").getFile();
+ 				File saveFile = new ClassPathResource("/home/ubuntu/project/static/images").getFile();
 
  				Path path = Paths.get(saveFile.getAbsolutePath() + File.separator + "profile_img" + File.separator
  						+ file.getOriginalFilename());

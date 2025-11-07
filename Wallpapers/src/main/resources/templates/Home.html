@@ -14,7 +14,7 @@
     <script src="/js/script.js"></script>
 </head>
 <body>
-    <section data-bs-theme="dark">
+    <section>
         <div class="container">
             <div class="row mt-4">
                 <div class="col" th:each="p:${categories}">
@@ -43,8 +43,8 @@
                          <!--<th:block th:unless="${user==null}">
     <button class="btn btn-light like-btn" 
             th:href="@{'/user/addcart?pid='+${wallpaper.id}+'&uid='+${user.id}}"
-            th:classappend="${liked ? 'liked' : ''}">
-        <i th:classappend="${liked ? 'fa-solid fa-heart' : 'fa-regular fa-heart'}"></i>
+            th:class append="${liked ? 'liked' : ''}">
+        <i th:class append="${liked ? 'fa-solid fa-heart' : 'fa-regular fa-heart'}"></i>
     </button>
 </th:block>-->
                         
@@ -56,17 +56,22 @@
 <a href="/signin" class="btn btn-primary">Download</a>
     </th:block>
 
-    <!-- If the user is logged in -->
+    <!-- If the user is logged in   @{/images/wallpaper_img/{image}}-->
     <th:block th:unless="${user == null}">
         <a th:href="@{'/images/wallpaper_img/' + ${wallpaper.imgfile}}" class="btn btn-primary" download th:attr="download=${wallpaper.imgfile}">Download</a>
     </th:block>
 </div>
 
    <div class="mb-3 col">
-    <button class="btn btn-warning">
-        <i class="fa-solid fa-share-nodes"></i>
-    </button>
+    <!-- Share button with clip board functionality -->
+   <button class="btn btn-warning"
+        th:onclick="'copyToClipboard(\'/share/\' + ' + ${wallpaper.id} + ');'">
+    <i class="fa-solid fa-share-nodes"></i>
+</button>
+
 </div>
+
+
 
 </div>
 
@@ -96,16 +101,28 @@
             });
         });
     });
-    function copyToClipboard(url) {
+   function copyToClipboard(url) {
     const fullUrl = window.location.origin + url;
-    const tempInput = document.createElement('input');
-    tempInput.value = fullUrl;
-    document.body.appendChild(tempInput);
-    tempInput.select();
-    document.execCommand('copy');
-    document.body.removeChild(tempInput);
-    alert('Link copied to clipboard: ' + fullUrl);
+
+    if (navigator.clipboard) {
+        // Using modern clipboard API
+        navigator.clipboard.writeText(fullUrl).then(() => {
+            alert('Link copied to clipboard: ' + fullUrl);
+        }).catch(err => {
+            console.error('Could not copy text: ', err);
+        });
+    } else {
+        // Fallback for older browsers
+        const tempInput = document.createElement('input');
+        tempInput.value = fullUrl;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        alert('Link copied to clipboard: ' + fullUrl);
+    }
 }
+
     
 </script>
     </section>

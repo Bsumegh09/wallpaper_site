@@ -28,9 +28,9 @@
     </style>
 </head>
 <body data-bs-theme="dark">
-    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <nav class="navbar navbar-expand-lg navbar-light" style="background-color:black">
         <div class="container-fluid">
-     <a class="navbar-brand mr-5 edu-au-vic-wa-nt-hand-mainfont" href="#">MyWallpaper</a>
+     <a class="navbar-brand mr-5 edu-au-vic-wa-nt-hand-mainfont" href="/" style="color:white">MyWallpaper</a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
@@ -38,13 +38,13 @@
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                     <li class="nav-item">
-                        <a class="nav-link active edu-au-vic-wa-nt-hand-mainfont" aria-current="page" href="/">Home</a>
+                        <a class="nav-link active edu-au-vic-wa-nt-hand-mainfont" aria-current="page" href="/" style="color:white">Home</a>
                     </li>
              
                     </ul>
                      <form class="d-flex" style="width:620px" action="/searchwallpaper" method="get">
                        <input class="form-control me-2" type="search" name="title" placeholder="Search" aria-label="Search">
-                  <button class="btn btn-outline-success" type="submit">Search</button>
+                  <button class="btn btn-outline-warning" type="submit" style="color:white" >Search</button>
 </form>
 
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0 " style="margin-left:150px">
@@ -53,10 +53,10 @@
                      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
 					<th:block th:if="${user==null}">
 						<li class="nav-item"><a class="nav-link active"
-							aria-current="page" href="/signin"><i
+							aria-current="page" href="/signin" style="color:white"><i
 								class="fa-solid fa-right-to-bracket"></i> LOGIN</a></li>
 						<li class="nav-item"><a class="nav-link active"
-							aria-current="page" href="/register">REGISTER</a></li>
+							aria-current="page" href="/register" style="color:white">REGISTER</a></li>
 
 
 					</th:block>
@@ -76,15 +76,21 @@
 						</th:block>
 						<li class="nav-item dropdown"><a
 							class="nav-link dropdown-toggle active" href="/user/profile" role="button"
-							data-bs-toggle="dropdown" aria-expanded="false">[[${user.name}]]
+							data-bs-toggle="dropdown" aria-expanded="false" style="color:white">[[${user.name}]]
 						</a>
 							<ul class="dropdown-menu">
 								<li th:if="${user.role=='ROLE_USER'}"><a
-									class="dropdown-item" href="/user/profile">Profile</a></li>
+									class="dropdown-item" href="/user/profile" style="color:black" >Profile</a>
+									
+									</li>
+									<li th:if="${user.role=='ROLE_USER'}"><a
+									class="dropdown-item" href="/user/addWallpaper" style="color:black" >Upload Wallpapers</a>
+									
+									</li>
 
 								<li th:if="${user.role=='ROLE_ADMIN'}"><a
-									class="dropdown-item" href="/admin/profile">Profile</a></li>
-								<li><a class="dropdown-item" href="/logout">Logout</a></li>
+									class="dropdown-item" href="/admin/profile" style="color:black">Profile</a></li>
+								<li><a class="dropdown-item" href="/logout" style="color:blue" >Logout</a></li>
 								<li><hr class="dropdown-divider"></li>
 
 							</ul>
@@ -95,9 +101,10 @@
             </div>
         </div>
     </nav>
+   
     <div th:replace="${content}"></div>
     <!-- Start Footer -->
-    <div class="container-fluid p-1 bg-primary text-center text-white" data-bs-theme="dark" style="margin-top: 250px ; background-color:grey">
+    <div class="container-fluid p-1  text-center text-white" data-bs-theme="dark" style="margin-top: 250px ; background-color:black">
         
         <div class="row">
          <div class="mb-3 col">

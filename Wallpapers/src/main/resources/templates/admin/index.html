@@ -4,16 +4,27 @@
 <head>
 <meta charset="UTF-8">
 <title>Admin </title>
+ <link rel="stylesheet" href="/css/reponsive.css">
+ <style>
+    .card{
+        color: white;
+    }
+    .card:hover{
+        background-color: #2F3645;
+        color: wheat;
+        font-size: larger;
+    }
+ </style>
 </head>
 <body>
-          <section style="background-color: #2F3645;">
-      <div class="container p-5">
-      <p class="fs-3 text-center mt-4 "style="color:white;">ADMIN DASHBOARD</p>
-          <div class="row p-5">
-              <div class="col-md-4 mt-3">
+          <section class="main">
+           <div class="container p-5" style="background-color: #5f5ab1;">
+              <p class="fs-3 text-center mt-4 "style="color:white;">ADMIN DASHBOARD</p>
+                          <div class="row p-5">
+                     <div class="col-md-4 mt-3">
                         <a href="/admin/addWallpaper" class="text-decoration-none"> 
-                        <div class="card card-sh">
-                          <div class="card-body text-center btn btn-outline-success">
+                          <div class="card card-sh">
+                            <div class="card-body text-center">
                                 <i class="fa-solid fa-images fa-3x" style="color: #63E6BE;"></i>
                                 <p class="fs-5 " style="color:#2F3645;">ADD WALLPAPER </p>
                             </div>
@@ -62,7 +73,3 @@
                     </a>
                 </div>
            </div>
-      </div>
-      </section>
-</body>
-</html>

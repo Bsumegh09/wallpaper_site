@@ -6,6 +6,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.ClassPathResource;
@@ -25,6 +26,10 @@ public class wallpaperServiceimpl implements wallpaperService {
 		// TODO Auto-generated method stub
 		return null;
 	}
+    @Override 
+    public Optional<Wallpaper> getWallpaperById1(Integer id) {
+        return repo.findById(id) ; // Assuming wallpaperRepo extends JpaRepository
+    }
 
 	@Override
 	public List<Wallpaper> findAll() {

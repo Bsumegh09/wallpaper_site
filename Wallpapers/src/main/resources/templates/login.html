@@ -3,56 +3,73 @@
 <head>
 <meta charset="UTF-8">
 <title>Login Page</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+
 </head>
 <body>
 <section>
-     <div class="container mt-5 p-5" style="background: radial-gradient(circle, #54dcc2,#86ebec,#106c64);">
-			<div class="row">
-				<div class="col-md-6 p-5">
-					<img alt="" src="https://ps.w.org/user-avatar-reloaded/assets/icon-256x256.png?rev=2540745" width="100%" height="400px">
-				</div>
-				
-			   <div class="col-md-6 mt-3 p-5">
-					<div class="card shadow p-3 mb-5 bg-body-tertiary rounded">
-						<div class="card-header">
-							<p class="fs-4 text-center">Login</p>
-							<div th:if="${param.error}"
-								class="alert alert-danger text-center">
+    <!-- Carousel as the Background -->
+    <div class="carousel slide carousel-fade" id="backgroundCarousel" data-bs-interval="2000" data-bs-ride="carousel" style="position: absolute; top: 0; left: 0; width: 100%; height: 100vh; z-index: -1;">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="https://images.pexels.com/photos/417173/pexels-photo-417173.jpeg" class="d-block w-100" alt="Slide 1" style="height: 100vh; object-fit: cover;">
+            </div>
+            <div class="carousel-item">
+                <img src="https://images.unsplash.com/photo-1519692933481-e162a57d6721?q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8cmFpbnxlbnwwfHwwfHx8MA==" class="d-block w-100" alt="Slide 2" style="height: 100vh; object-fit: cover;">
+            </div>
+            <div class="carousel-item">
+                <img src="https://wallpapers.com/images/hd/rain-desktop-2560-x-1600-o13byeha70kti1ai.jpg" class="d-block w-100" alt="Slide 3" style="height: 100vh; object-fit: cover;">
+            </div>
+            <div class="carousel-item">
+                <img src="https://i0.wp.com/picjumbo.com/wp-content/uploads/beautiful-nature-mountain-scenery-with-flowers-free-photo.jpg?w=2210&quality=70" class="d-block w-100" alt="Slide 4" style="height: 100vh; object-fit: cover;">
+            </div>
+            <div class="carousel-item">
+                <img src="https://wallpapershome.com/images/pages/pic_h/5706.jpg" class="d-block w-100" alt="Slide 5" style="height: 100vh; object-fit: cover;">
+            </div>
+        </div>
+    </div>
 
-								<th:block
-									th:if="${session.SPRING_SECURITY_LAST_EXCEPTION!=null}">
-									[[${session.SPRING_SECURITY_LAST_EXCEPTION.message}]]
-								</th:block>
+    <!-- Login Form Container -->
+    <div class="container d-flex align-items-center justify-content-center" style="height: 100vh;">
+        <div class="col-md-6 blur-card" style=" background: rgba(255, 255, 255, 0.2); /* Semi-transparent white */
+        backdrop-filter: blur(10px); /* Adjust blur intensity */
+        border-radius: 15px;
+        padding: 2rem;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); ">
+            <div class="card shadow p-3 mb-5 bg-body-tertiary rounded">
+                <div class="card-header">
+                    <p class="fs-4 text-center">Login</p>
+                    <div th:if="${param.error}" class="alert alert-danger text-center">
+                        <th:block th:if="${session.SPRING_SECURITY_LAST_EXCEPTION!=null}">
+                            [[${session.SPRING_SECURITY_LAST_EXCEPTION.message}]]
+                        </th:block>
+                    </div>
+                    <div th:if="${param.logout}" class="alert alert-success">
+                        Logout Successfully
+                    </div>
+                </div>
+                <div class=""> <!--  <div class="card-body">-->
+                    <form action="/login" method="post">
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input class="form-control" name="username" type="email">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input class="form-control" name="password" type="password">
+                        </div>
+                        <button type="submit" class="btn bg-primary text-white col-md-12">Login</button>
+                    </form>
+                </div>
+                <div class="card-footer text-center">
+                    <a href="/forgot-password" class="text-decoration-none">Forgot Password</a><br>
+                    Don't have an account? <a href="/register" class="text-decoration-none">SIGN IN</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
-
-
-							</div>
-
-							<div th:if="${param.logout}" class="alert alert-success">
-								Logout Successfully</div>
-						</div>
-						</div>
-						<div class="card-body">
-							<form action="/login" method="post">
-							  <div class="mb-3">
-								<label class="form-label">Email</label>
-								<input class="form-control" name="username" type="email">
-							  </div>
-							  <div class="mb-3">
-								<label class="form-label">Password</label>
-								<input class="form-control" name="password" type="password">
-							  </div>
-							  <button type="submit" class="btn bg-primary text-white col-md-12">Login</button>
-							</form>
-						</div>
-						<div class="card-footer text-center">
-							<a href="/forgot-password" class="text-decoration-none">Forgot Password</a><br>
-							Don't have an account? <a href="/register" class="text-decoration-none">SIGN IN</a>
-						</div>
-					</div>
-				</div>
-			</div>
-	
-    </section>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

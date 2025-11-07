@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: layout(~{::section})}">
+<head>
+    <title>Wallpaper</title>
+</head>
+<body>
+    <section><h1>Wallpaper Details</h1>
+    <div>
+        <img th:src="@{/images/wallpaper_img/{wallpaper.imgfile}(wallpaper.imgfile=${wallpaper.imgfile})}" alt="Wallpaper Image" />
+        <p>Title: <span th:text="${wallpaper.title}"></span></p>
+        <p>Description: <span th:text="${wallpaper.description}"></span></p>
+    </div>
+    </section>
+</body>
+</html>

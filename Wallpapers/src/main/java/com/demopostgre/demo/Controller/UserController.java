@@ -1,9 +1,16 @@
 package com.demopostgre.demo.Controller;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.security.Principal;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -36,7 +43,8 @@ public class UserController {
 	private WallpaperCategoryService categoryService;
     @Autowired
     private wallpaperService WService;
-    
+	@Autowired  //we have to remove it 
+	private WallpaperCategoryService Cservice;
 	@Autowired
 	private LikeService likeService;
 	@Autowired
@@ -58,6 +66,7 @@ public class UserController {
 		List<Category> allActiveCategory = categoryService.getAllActiveCategory();
 		m.addAttribute("categorys", allActiveCategory);
 	}
+	
 
 	@GetMapping("/addcart")
 	public String addToCart(@RequestParam Integer pid, @RequestParam Integer uid, HttpSession session) {
@@ -151,4 +160,42 @@ public class UserController {
 
 		return "redirect:/user/profile";
 	}
+	@GetMapping("/upload")
+	public String uploading()
+	{
+		return "/user/upload";
+	}
+	//add the wallpaper by user 
+	@GetMapping("/addWallpaper")
+    public String addWallpaper(Model m)
+   {     List<Category>categories=Cservice.getAllCategory();
+   m.addAttribute("categories",categories);
+         return "user/upload";
+    }
+	@PostMapping("/saveWallpaper")
+    public String saveWallpaper(@ModelAttribute Wallpaper product,@RequestParam("file") MultipartFile image,HttpSession session) throws IOException
+    {    
+      String imageName = image.isEmpty() ? "default.jpg" : image.getOriginalFilename();
+     // product.setCategory(product.getCategory());
+		product.setImgfile(imageName);
+		
+
+		Wallpaper saveProduct = WService.saveWallpaper(product);
+
+		if (!ObjectUtils.isEmpty(saveProduct)) {
+
+			File saveFile = new ClassPathResource("/home/ubuntu/project/static/images").getFile();
+
+			Path path = Paths.get(saveFile.getAbsolutePath() + File.separator + "wallpaper_img" + File.separator
+					+ image.getOriginalFilename());
+
+			// System.out.println(path);
+			Files.copy(image.getInputStream(), path, StandardCopyOption.REPLACE_EXISTING);
+
+			session.setAttribute("successmsg", "Product Saved Successfully");
+		} else {
+			session.setAttribute("errormsg", "something wrong on server");
+		}
+  	  return "redirect:/user/upload";
+    }
 }
